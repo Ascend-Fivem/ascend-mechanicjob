@@ -143,7 +143,7 @@ const saveSettings = () => {
     });
 
     if (isInputValid) {
-        fetch("https://qb-mechanicjob/saveTune", {
+        fetch("https://ascend-mechanicjob/saveTune", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -154,13 +154,13 @@ const saveSettings = () => {
 };
 
 const resetSettings = () => {
-    fetch("https://qb-mechanicjob/reset", { method: "POST" });
+    fetch("https://ascend-mechanicjob/reset", { method: "POST" });
     closeTuner();
 };
 
 const closeTuner = () => {
     document.querySelector(".tablet").style.display = "none";
-    fetch("https://qb-mechanicjob/closeTuner", { method: "POST" });
+    fetch("https://ascend-mechanicjob/closeTuner", { method: "POST" });
 };
 
 document.addEventListener("click", function (event) {
