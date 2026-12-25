@@ -97,6 +97,10 @@ Ascend.Functions.CreateCallback('ascend-mechanicjob:server:getVehicleStatus', fu
     cb(vehicleComponents[plate])
 end)
 
+exports('GetVehicleStatus', function(plate)
+    return vehicleComponents[plate]
+end)
+
 Ascend.Functions.CreateCallback('ascend-mechanicjob:server:hasPermission', function(source, cb)
     if Ascend.Functions.HasPermission(source, { 'god', 'admin', 'command' }) then
         cb(true)

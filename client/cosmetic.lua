@@ -714,6 +714,43 @@ RegisterNetEvent('ascend-mechanicjob:client:installCosmetic', function(item)
     end
 end)
 
+-- Customs in the admin panel. The same menus as above, but free. ascend-adminmenu checks the permission.
+RegisterNetEvent('ascend-mechanicjob:client:adminCustoms', function(netId)
+    if not NetworkDoesNetworkIdExist(netId) then return end
+
+    local vehicle = NetworkGetEntityFromNetworkId(netId)
+    if not DoesEntityExist(vehicle) then return end
+
+    NetworkRequestControlOfEntity(vehicle)
+    if GetVehicleModKit(vehicle) ~= 0 then SetVehicleModKit(vehicle, 0) end
+
+    local sections = {
+        { label = Lang:t('menu.paints'),      open = PaintCategories },
+        { label = Lang:t('menu.interior'),    open = OpenInteriors },
+        { label = Lang:t('menu.exterior'),    open = OpenExteriors },
+        { label = Lang:t('menu.wheels'),      open = OpenWheels },
+        { label = Lang:t('menu.neons'),       open = OpenNeon },
+        { label = Lang:t('menu.xenon'),       open = OpenXenon },
+        { label = Lang:t('menu.window_tint'), open = WindowTint },
+        { label = Lang:t('menu.plate'),       open = PlateIndex },
+    }
+
+    local menu = { { header = 'Customs', isMenuHeader = true, icon = 'fas fa-car-side' } }
+    for _, section in ipairs(sections) do
+        menu[#menu + 1] = {
+            header = section.label,
+            params = {
+                isAction = true,
+                event = function()
+                    section.open(vehicle)
+                end,
+                args = {}
+            }
+        }
+    end
+    exports['ascend-menu']:openMenu(menu)
+end)
+
 -- Threads
 
 CreateThread(function()
